@@ -6,6 +6,16 @@
 #include "pinvoke.h"
 #include <stdlib.h>
 static void
+wasm_invoke_iii (void *target_func, MonoInterpMethodArguments *margs)
+{
+	typedef int (*T)(int arg_0, int arg_1);
+	T func = (T)target_func;
+	int res = func (mono_wasm_interp_method_args_get_iarg (margs, 0), mono_wasm_interp_method_args_get_iarg (margs, 1));
+	void *retval = mono_wasm_interp_method_args_get_retval (margs);
+	*(int*)retval = res;
+}
+
+static void
 wasm_invoke_ii (void *target_func, MonoInterpMethodArguments *margs)
 {
 	typedef int (*T)(int arg_0);
@@ -29,16 +39,6 @@ wasm_invoke_iiii (void *target_func, MonoInterpMethodArguments *margs)
 	typedef int (*T)(int arg_0, int arg_1, int arg_2);
 	T func = (T)target_func;
 	int res = func (mono_wasm_interp_method_args_get_iarg (margs, 0), mono_wasm_interp_method_args_get_iarg (margs, 1), mono_wasm_interp_method_args_get_iarg (margs, 2));
-	void *retval = mono_wasm_interp_method_args_get_retval (margs);
-	*(int*)retval = res;
-}
-
-static void
-wasm_invoke_iii (void *target_func, MonoInterpMethodArguments *margs)
-{
-	typedef int (*T)(int arg_0, int arg_1);
-	T func = (T)target_func;
-	int res = func (mono_wasm_interp_method_args_get_iarg (margs, 0), mono_wasm_interp_method_args_get_iarg (margs, 1));
 	void *retval = mono_wasm_interp_method_args_get_retval (margs);
 	*(int*)retval = res;
 }

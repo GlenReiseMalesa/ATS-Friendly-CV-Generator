@@ -76,9 +76,9 @@
               "version": "[9.0.10, )",
               "autoReferenced": true
             },
-            "NReco.PdfGenerator": {
+            "PuppeteerSharp": {
               "target": "Package",
-              "version": "[1.2.1, )"
+              "version": "[25.0.4, )"
             },
             "SQLitePCLRaw.bundle_e_sqlite3": {
               "target": "Package",

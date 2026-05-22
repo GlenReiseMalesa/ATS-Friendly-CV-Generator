@@ -9,6 +9,7 @@
 @inject NavigationManager Navigation
 @using ATS_Friendly_CV_Generator.Services
 @using Microsoft.EntityFrameworkCore
+@inject IJSRuntime JsRuntime
 
 @using SqliteWasmHelper
 @inject ISqliteWasmDbContextFactory<AppDbContext> DbFactoryContext
@@ -309,7 +310,9 @@
 
 </div>
 
-<button class="print-btn">Print / Save PDF</button>
+<button class="print-btn" onclick='@JsRuntime.InvokeVoidAsync("generatePdf", "cv-page", "MyCV.pdf")'>
+    Download CV as PDF
+</button>
 
 @code {
 
@@ -583,6 +586,8 @@
         StateHasChanged();
         newSkill = "";
     }
+
+
 
 
 }
