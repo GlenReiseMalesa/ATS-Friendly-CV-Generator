@@ -9,7 +9,7 @@
 @inject NavigationManager Navigation
 @using ATS_Friendly_CV_Generator.Services
 @using Microsoft.EntityFrameworkCore
-@inject IJSRuntime JsRuntime
+@inject IJSRuntime JSRuntime
 
 @using SqliteWasmHelper
 @inject ISqliteWasmDbContextFactory<AppDbContext> DbFactoryContext
@@ -310,8 +310,10 @@
 
 </div>
 
-<button class="print-btn" onclick='@JsRuntime.InvokeVoidAsync("generatePdf", "cv-page", "MyCV.pdf")'>
-    Download CV as PDF
+
+
+<button class="print-btn" @onclick="GeneratePdf" disabled="@isGenerating">
+    @(isGenerating ? "Generating PDF..." : "Download PDF")
 </button>
 
 @code {
@@ -587,7 +589,30 @@
         newSkill = "";
     }
 
+    //generate pdf
+    private bool isGenerating = false;
 
+    private async Task GeneratePdf()
+    {
+        isGenerating = true;
+
+        try
+        {
+            // Wait a tiny bit for UI to update
+            await Task.Delay(10);
+
+            // Generate PDF only when button is clicked
+            await JSRuntime.InvokeVoidAsync("generatePdf", "cv-page", "MyResume.pdf");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"PDF generation failed: {ex.Message}");
+        }
+        finally
+        {
+            isGenerating = false;
+        }
+    }
 
 
 }

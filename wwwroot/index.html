@@ -535,14 +535,33 @@
         <a href="" class="reload">Reload</a>
         <a class="dismiss">🗙</a>
     </div>
-    <script src="_framework/blazor.webassembly.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
     <script>
         window.generatePdf = (elementId, fileName) => {
+            // 1. Check if the element exists
             const element = document.getElementById(elementId);
-            html2pdf().set({ filename: fileName }).from(element).save();
+            if (!element) {
+                console.error(`PDF generation failed: Element with id '${elementId}' not found.`);
+                return;
+            }
+
+            // 2. Use lower memory settings (scale 1 instead of 2)
+            const options = {
+                margin: [0.5, 0.5, 0.5, 0.5],
+                filename: fileName || 'MyResume.pdf',
+                image: { type: 'jpeg', quality: 0.95 },
+                html2canvas: {
+                    scale: 1,  // Changed from 2 to 1
+                    logging: false
+                },
+                jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+            };
+
+            html2pdf().set(options).from(element).save();
         };
     </script>
+    <script src="_framework/blazor.webassembly.js"></script>
+
 </body>
 
 </html>
