@@ -1,7 +1,7 @@
 {
   "mainAssemblyName": "ATS Friendly CV Generator",
   "resources": {
-    "hash": "sha256-Vvpwe+ZegwcchVa0trJNuWWLHC/ngsftTKeVXZVxcB4=",
+    "hash": "sha256-S/9PyVC/yWvi5j5A+4sQqAmBXvGix24H6qYLPeYP3ak=",
     "jsModuleNative": {
       "dotnet.native.js": "sha256-ZOg3cuyL1f0kVltjQCj0gdR2yAFiJWZoMVvS8Rma6X0="
     },
@@ -224,10 +224,10 @@
       "mscorlib.wasm": "sha256-UzRTTeY8BezBltrUF59UgvVNxbmnZS3LeowarsPY8+Y=",
       "netstandard.wasm": "sha256-xHQSNwqHm8E9DM86qW7CTJoRXXsQuGmPeNipDwQFNr8=",
       "System.Private.CoreLib.wasm": "sha256-N9/Djwpe2mX4HdyhCGu9jrxG/DSYKoTPbtsIOv6VFDk=",
-      "ATS Friendly CV Generator.wasm": "sha256-BAVbfTT8fPl5G2JC7V/ELNm31vkQt+FR8LaHkZRb2d0="
+      "ATS Friendly CV Generator.wasm": "sha256-wpD1rxtQZrBQcnhFFrwZvtNddC/XYaEmrG4LbUyo94M="
     },
     "pdb": {
-      "ATS Friendly CV Generator.pdb": "sha256-Y4B5i/c8KLfqv1I+SK2nNBtDLNvfzX0eIAYrmg4l5Pw="
+      "ATS Friendly CV Generator.pdb": "sha256-/SS0Ih3EiH11Cbj1Rg9IFTXQM417C3xEwdpiir7CLmE="
     }
   },
   "cacheBootResources": true,
