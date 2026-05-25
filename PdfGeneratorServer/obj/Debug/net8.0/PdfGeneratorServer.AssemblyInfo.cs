@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PdfGeneratorServer")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f19ca58c4fe23269ca9b7dbcd8291ef5e206d2c0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0672129618eec060cfb052d1a19675577f7eec56")]
 [assembly: System.Reflection.AssemblyProductAttribute("PdfGeneratorServer")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PdfGeneratorServer")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

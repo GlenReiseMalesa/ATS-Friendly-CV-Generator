@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "..\\PdfGeneratorServer\\PdfGeneratorServer.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "ATS Friendly CV Generator.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

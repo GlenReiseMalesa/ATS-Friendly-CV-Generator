@@ -1,7 +1,7 @@
 {
   "mainAssemblyName": "ATS Friendly CV Generator",
   "resources": {
-    "hash": "sha256-S/9PyVC/yWvi5j5A+4sQqAmBXvGix24H6qYLPeYP3ak=",
+    "hash": "sha256-tipqLg8PL0z5NalYjmn9CZEnkLQ1mPENI1B0HnpqkwU=",
     "jsModuleNative": {
       "dotnet.native.js": "sha256-ZOg3cuyL1f0kVltjQCj0gdR2yAFiJWZoMVvS8Rma6X0="
     },
@@ -9,7 +9,7 @@
       "dotnet.runtime.js": "sha256-HuKpYzsYoQBMbqMPjy15HX+ShsypvOKN9uGvoA7P/+o="
     },
     "wasmNative": {
-      "dotnet.native.wasm": "sha256-fBosRxNt2D3GUk6fGZ6fzv+d5EJrttwu4k2BCIBsTT4="
+      "dotnet.native.wasm": "sha256-7V3td6DiGsDfQBKun5q8M8yzMFMCDIu5jOkWKn/+gw8="
     },
     "icu": {
       "icudt_CJK.dat": "sha256-SZLtQnRc0JkwqHab0VUVP7T3uBPSeYzxzDnpxPpUnHk=",
@@ -224,10 +224,10 @@
       "mscorlib.wasm": "sha256-UzRTTeY8BezBltrUF59UgvVNxbmnZS3LeowarsPY8+Y=",
       "netstandard.wasm": "sha256-xHQSNwqHm8E9DM86qW7CTJoRXXsQuGmPeNipDwQFNr8=",
       "System.Private.CoreLib.wasm": "sha256-N9/Djwpe2mX4HdyhCGu9jrxG/DSYKoTPbtsIOv6VFDk=",
-      "ATS Friendly CV Generator.wasm": "sha256-wpD1rxtQZrBQcnhFFrwZvtNddC/XYaEmrG4LbUyo94M="
+      "ATS Friendly CV Generator.wasm": "sha256-N0TzYgBC9Ia10BnMx36B/VqQ8WQQnyAJcTS+hpkjuas="
     },
     "pdb": {
-      "ATS Friendly CV Generator.pdb": "sha256-/SS0Ih3EiH11Cbj1Rg9IFTXQM417C3xEwdpiir7CLmE="
+      "ATS Friendly CV Generator.pdb": "sha256-kuw4l0pwUAakt5ypPzm1CXeOxI/knKfiLn4Ije+jfH4="
     }
   },
   "cacheBootResources": true,
