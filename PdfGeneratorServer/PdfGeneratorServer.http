@@ -1,0 +1,6 @@
+@PdfGeneratorServer_HostAddress = http://localhost:5228
+
+GET {{PdfGeneratorServer_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
