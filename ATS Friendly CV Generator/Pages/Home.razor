@@ -1,0 +1,181 @@
+@page "/"
+@using System.Text.Json
+@inject CvStore Store
+@inject IJSRuntime JS
+
+<PageTitle>CV Studio – ATS Friendly CV Builder</PageTitle>
+
+@if (cv is not null)
+{
+    var layout = CvLayout.From(cv);
+
+    <div class="app">
+        <aside class="editor">
+            <nav class="section-tab">
+                @foreach (var tab in Enum.GetValues<Tab>())
+                {
+                    <button type="button" class="tab-btn @(tab == activeTab ? "active" : "")" @onclick="() => activeTab = tab">@tab</button>
+                }
+            </nav>
+
+            <div class="section-panel" @key="activeTab">
+                @switch (activeTab)
+                {
+                    case Tab.Info:
+                        <Field Label="Full name" Value="@cv.Info.FullName" ValueChanged="v => Set(() => cv.Info.FullName = v)" />
+                        <Field Label="Job title" Value="@cv.Info.JobTitle" ValueChanged="v => Set(() => cv.Info.JobTitle = v)" Placeholder="Junior Software Developer" />
+                        <Field Label="Profile" Rows="6" Value="@cv.Info.Summary" ValueChanged="v => Set(() => cv.Info.Summary = v)" Placeholder="Two to four sentences about you" />
+                        <div class="two-col">
+                            <Field Label="Email" Type="email" Value="@cv.Info.Email" ValueChanged="v => Set(() => cv.Info.Email = v)" />
+                            <Field Label="Phone" Type="tel" Value="@cv.Info.Phone" ValueChanged="v => Set(() => cv.Info.Phone = v)" />
+                        </div>
+                        <Field Label="Location" Value="@cv.Info.Location" ValueChanged="v => Set(() => cv.Info.Location = v)" Placeholder="City, Province" />
+                        <Field Label="LinkedIn" Value="@cv.Info.LinkedIn" ValueChanged="v => Set(() => cv.Info.LinkedIn = v)" Placeholder="linkedin.com/in/you" />
+                        <Field Label="GitHub" Value="@cv.Info.GitHub" ValueChanged="v => Set(() => cv.Info.GitHub = v)" Placeholder="github.com/you" />
+                        <Field Label="Website" Value="@cv.Info.Website" ValueChanged="v => Set(() => cv.Info.Website = v)" />
+                        break;
+
+                    case Tab.Skills:
+                        <ListEditor Items="cv.Skills" AddLabel="Add skill group" OnChanged="Save" Context="item">
+                            <Field Label="Category" Value="@item.Category" ValueChanged="v => Set(() => item.Category = v)" Placeholder="Languages" />
+                            <Field Label="Skills" Value="@item.Skills" ValueChanged="v => Set(() => item.Skills = v)" Placeholder="C#, Java, SQL" />
+                        </ListEditor>
+                        break;
+
+                    case Tab.Experience:
+                        <ListEditor Items="cv.Experience" AddLabel="Add experience" OnChanged="Save" Context="item">
+                            <Field Label="Job title" Value="@item.JobTitle" ValueChanged="v => Set(() => item.JobTitle = v)" />
+                            <Field Label="Company" Value="@item.Company" ValueChanged="v => Set(() => item.Company = v)" />
+                            <Field Label="Dates" Value="@item.DateRange" ValueChanged="v => Set(() => item.DateRange = v)" Placeholder="July 2025 – Present" />
+                            <Field Label="What you did" Rows="6" Hint="@BulletHint" Value="@item.Description" ValueChanged="v => Set(() => item.Description = v)" />
+                        </ListEditor>
+                        break;
+
+                    case Tab.Projects:
+                        <ListEditor Items="cv.Projects" AddLabel="Add project" OnChanged="Save" Context="item">
+                            <Field Label="Name" Value="@item.Name" ValueChanged="v => Set(() => item.Name = v)" />
+                            <Field Label="Technologies" Value="@item.Technologies" ValueChanged="v => Set(() => item.Technologies = v)" Placeholder="C#, Blazor, SQLite" />
+                            <Field Label="Description" Rows="3" Value="@item.Description" ValueChanged="v => Set(() => item.Description = v)" />
+                            <Field Label="Live link" Value="@item.LiveUrl" ValueChanged="v => Set(() => item.LiveUrl = v)" />
+                            <Field Label="Code link" Value="@item.CodeUrl" ValueChanged="v => Set(() => item.CodeUrl = v)" />
+                            <Field Label="Demo link" Value="@item.DemoUrl" ValueChanged="v => Set(() => item.DemoUrl = v)" />
+                        </ListEditor>
+                        break;
+
+                    case Tab.Education:
+                        <ListEditor Items="cv.Education" AddLabel="Add education" OnChanged="Save" Context="item">
+                            <Field Label="Qualification" Value="@item.Qualification" ValueChanged="v => Set(() => item.Qualification = v)" />
+                            <Field Label="Institution" Value="@item.Institution" ValueChanged="v => Set(() => item.Institution = v)" />
+                            <Field Label="Dates" Value="@item.DateRange" ValueChanged="v => Set(() => item.DateRange = v)" Placeholder="November 2024" />
+                            <Field Label="Achievements" Rows="3" Hint="@BulletHint" Value="@item.Summary" ValueChanged="v => Set(() => item.Summary = v)" />
+                        </ListEditor>
+                        break;
+
+                    case Tab.Extras:
+                        <Field Label="Certificates" Rows="5" Hint="@BulletHint" Value="@cv.Certificates" ValueChanged="v => Set(() => cv.Certificates = v)" />
+                        <Field Label="Additional information" Rows="3" Value="@cv.AdditionalInfo" ValueChanged="v => Set(() => cv.AdditionalInfo = v)" Placeholder="Languages: English, isiZulu | Nationality: South African" />
+                        break;
+                }
+            </div>
+        </aside>
+
+        <main class="preview-wrapper">
+            <div class="toolbar">
+                <button type="button" class="primary" @onclick="() => DownloadPdf(layout)" disabled="@isGenerating">@(isGenerating ? "Generating PDF..." : "Download PDF")</button>
+                <button type="button" @onclick="() => Backup(layout)">Save backup</button>
+                <label class="button">Open backup<InputFile OnChange="Restore" accept=".json,application/json" /></label>
+                <button type="button" @onclick="LoadSample">Load sample</button>
+                <button type="button" @onclick="Clear">Clear</button>
+            </div>
+            <p class="note">Your CV is saved in this browser only. Use “Save backup” to keep a copy or move it to another device.</p>
+            @if (error is not null)
+            {
+                <p class="error" role="alert">@error</p>
+            }
+            <CvPreview Cv="layout" />
+        </main>
+    </div>
+}
+
+@code {
+    private enum Tab { Info, Skills, Experience, Projects, Education, Extras }
+
+    private const string BulletHint = "One bullet point per line";
+    private const long MaxBackupBytes = 1024 * 1024;
+
+    private CvDocument? cv;
+    private Tab activeTab = Tab.Info;
+    private bool isGenerating;
+    private string? error;
+
+    protected override async Task OnInitializedAsync() => cv = await Store.LoadAsync();
+
+    private Task Set(Action change)
+    {
+        change();
+        return Save();
+    }
+
+    private async Task Save()
+    {
+        try
+        {
+            await Store.SaveAsync(cv!);
+            error = null;
+        }
+        catch (JSException)
+        {
+            error = "Your browser refused to save the CV. Use “Save backup” so that you don't lose it.";
+        }
+    }
+
+    private async Task DownloadPdf(CvLayout layout)
+    {
+        isGenerating = true;
+        error = null;
+        try
+        {
+            await JS.InvokeVoidAsync("cvStudio.downloadPdf", CvPdf.Definition(layout), CvPdf.FileName(layout, ".pdf"));
+        }
+        catch (JSException ex)
+        {
+            Console.Error.WriteLine(ex);
+            error = "The PDF could not be generated. Check your connection and try again.";
+        }
+        finally
+        {
+            isGenerating = false;
+        }
+    }
+
+    private async Task Backup(CvLayout layout) =>
+        await JS.InvokeVoidAsync("cvStudio.downloadText", CvStore.ToJson(cv!), CvPdf.FileName(layout, ".json"));
+
+    private async Task Restore(InputFileChangeEventArgs e)
+    {
+        CvDocument restored;
+        try
+        {
+            using var reader = new StreamReader(e.File.OpenReadStream(MaxBackupBytes));
+            restored = CvStore.FromJson(await reader.ReadToEndAsync());
+        }
+        catch (Exception ex) when (ex is JsonException or IOException)
+        {
+            error = "That file is not a CV Studio backup.";
+            return;
+        }
+        await Replace(restored);
+    }
+
+    private Task LoadSample() => Replace(SampleCv.Create());
+
+    private Task Clear() => Replace(new CvDocument());
+
+    private async Task Replace(CvDocument next)
+    {
+        var isEmpty = CvStore.ToJson(cv!) == CvStore.ToJson(new CvDocument());
+        if (!isEmpty && !await JS.InvokeAsync<bool>("confirm", "This replaces the CV you have now. Continue?")) return;
+        cv = next;
+        await Save();
+    }
+}

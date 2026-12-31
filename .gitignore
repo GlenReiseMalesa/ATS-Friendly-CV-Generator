@@ -1,0 +1,9 @@
+.vs/
+bin/
+obj/
+*.user
+.wrangler/
+node_modules/
+# produced by build.sh
+/dist/
+/.dotnet/

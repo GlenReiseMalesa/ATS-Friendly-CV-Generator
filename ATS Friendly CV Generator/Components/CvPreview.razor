@@ -1,0 +1,42 @@
+<article class="cv-page" aria-label="CV preview">
+    @if (Cv.Name == "" && Cv.JobTitle == "" && Cv.ContactLines.Count == 0 && Cv.Sections.Count == 0)
+    {
+        <p class="cv-empty">Your CV appears here as you type.</p>
+    }
+    @if (Cv.Name != "")
+    {
+        <div class="cv-name">@Cv.Name</div>
+    }
+    @if (Cv.JobTitle != "")
+    {
+        <div class="cv-job-title">@Cv.JobTitle</div>
+    }
+    @foreach (var line in Cv.ContactLines)
+    {
+        <div class="cv-contact">@Runs(line)</div>
+    }
+    @foreach (var part in Cv.Sections)
+    {
+        <h2>@part.Title</h2>
+        @foreach (var block in part.Groups.SelectMany(g => g))
+        {
+            <div class="cv-block" style="margin-top:@(block.SpaceBefore)pt">
+                @if (block.Kind == BlockKind.Bullet)
+                {
+                    <span class="cv-bullet">•</span>
+                }
+                <div class="cv-text">@Runs(block.Runs)</div>
+                @if (block.Kind == BlockKind.EntryHeading)
+                {
+                    <div class="cv-date">@block.Date</div>
+                }
+            </div>
+        }
+    }
+</article>
+
+@code {
+    [Parameter, EditorRequired] public CvLayout Cv { get; set; } = default!;
+
+    private static RenderFragment Runs(List<Run> runs) =>@<text>@foreach (var run in runs){if (run.Href is not null){<a href="@run.Href" target="_blank" rel="noopener">@run.Text</a>}else if (run.Bold){<b>@run.Text</b>}else{@run.Text}}</text>;
+}
