@@ -1,0 +1,40 @@
+@typeparam TItem where TItem : class, new()
+
+@foreach (var item in Items)
+{
+    <div class="entry-card" @key="item">
+        <div class="entry-actions">
+            <button type="button" title="Move up" aria-label="Move up" disabled="@(Items[0] == item)" @onclick="() => Move(item, -1)">↑</button>
+            <button type="button" title="Move down" aria-label="Move down" disabled="@(Items[^1] == item)" @onclick="() => Move(item, 1)">↓</button>
+            <button type="button" title="Remove" aria-label="Remove" class="remove" @onclick="() => Remove(item)">✕</button>
+        </div>
+        @ChildContent(item)
+    </div>
+}
+<button type="button" class="add-btn" @onclick="Add">+ @AddLabel</button>
+
+@code {
+    [Parameter, EditorRequired] public List<TItem> Items { get; set; } = default!;
+    [Parameter, EditorRequired] public string AddLabel { get; set; } = "";
+    [Parameter, EditorRequired] public RenderFragment<TItem> ChildContent { get; set; } = default!;
+    [Parameter] public EventCallback OnChanged { get; set; }
+
+    private Task Add()
+    {
+        Items.Add(new TItem());
+        return OnChanged.InvokeAsync();
+    }
+
+    private Task Remove(TItem item)
+    {
+        Items.Remove(item);
+        return OnChanged.InvokeAsync();
+    }
+
+    private Task Move(TItem item, int offset)
+    {
+        var from = Items.IndexOf(item);
+        (Items[from], Items[from + offset]) = (Items[from + offset], Items[from]);
+        return OnChanged.InvokeAsync();
+    }
+}

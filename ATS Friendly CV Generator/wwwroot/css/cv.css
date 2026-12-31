@@ -1,0 +1,43 @@
+/* The CV template as shown in the preview. Sizes match Services/CvPdf.cs. */
+@font-face { font-family: 'Liberation Sans'; font-weight: 400; src: url('../fonts/LiberationSans-Regular.ttf'); }
+@font-face { font-family: 'Liberation Sans'; font-weight: 700; src: url('../fonts/LiberationSans-Bold.ttf'); }
+
+.cv-page {
+    width: 595.28pt;
+    max-width: 100%;
+    min-height: 841.89pt;
+    margin: 0 auto;
+    padding: 45.3pt 54pt;
+    background: #fff;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.12);
+    font: 10.5pt/13.05pt 'Liberation Sans', Arial, sans-serif;
+    color: #000;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+    .cv-page a { color: #1f3a5f; text-decoration: none; }
+    .cv-page a:hover { text-decoration: underline; }
+
+    .cv-page h2 {
+        margin: 9.4pt 0 4.8pt;
+        padding-bottom: 0.7pt;
+        border-bottom: 0.75pt solid #1f3a5f;
+        font-size: 12pt;
+        line-height: 14pt;
+        color: #1f3a5f;
+    }
+
+.cv-name { font-size: 22pt; line-height: 26pt; font-weight: 700; color: #1f3a5f; }
+.cv-job-title { margin-top: 1.4pt; font-size: 12pt; line-height: 14pt; font-weight: 700; }
+.cv-contact { margin-top: 3.5pt; }
+.cv-contact + .cv-contact { margin-top: 1pt; }
+.cv-block { display: flex; }
+.cv-bullet { flex: 0 0 18pt; height: 13.05pt; font-size: 13pt; }
+.cv-text { flex: 1; min-width: 0; }
+.cv-date { flex: 0 0 auto; margin-left: 12pt; }
+.cv-empty { color: #767676; }
+
+@media (max-width: 640px) {
+    .cv-page { padding: 24pt 18pt; min-height: 0; }
+}
