@@ -16,8 +16,8 @@ h1:focus { outline: none; }
 
 #app { height: 100vh; display: flex; flex-direction: column; }
 
-.site-header { display: flex; align-items: baseline; gap: 1rem; padding: 1rem 2rem; background: var(--ink); color: #f0ede8; }
-.site-header h1 { font: 400 1.5rem Georgia, serif; }
+.site-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; padding: 1rem 2rem; background: var(--ink); color: #f0ede8; }
+.site-header h1 { font: 400 1.5rem Georgia, serif; color: #ff8fc7; white-space: nowrap; }
 .site-header span { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: #a8a8a8; }
 
 .app { flex: 1; min-height: 0; display: flex; }

@@ -3,7 +3,7 @@
 @inject CvStore Store
 @inject IJSRuntime JS
 
-<PageTitle>CV Studio – ATS Friendly CV Builder</PageTitle>
+<PageTitle>Portia's CV Studio – ATS Friendly CV Builder</PageTitle>
 
 @if (cv is not null)
 {
@@ -161,7 +161,7 @@
         }
         catch (Exception ex) when (ex is JsonException or IOException)
         {
-            error = "That file is not a CV Studio backup.";
+            error = "That file is not a CV backup from this app.";
             return;
         }
         await Replace(restored);
