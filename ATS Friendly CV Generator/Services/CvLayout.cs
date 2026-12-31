@@ -54,16 +54,33 @@ public record CvLayout(string Name, string JobTitle, List<List<Run>> ContactLine
     private static List<List<Block>> Paragraphs(string? text) =>
         Lines(text).Select(l => new List<Block> { new(BlockKind.Paragraph, [new Run(l.Replace(" | ", Separator))]) }).ToList();
 
+    /// <summary>One line per category, even if the user added the same category more than once.</summary>
     private static List<List<Block>> Skills(List<SkillsItem> skills)
     {
-        var groups = new List<List<Block>>();
+        var lines = new List<(string Category, List<string> Skills)>();
         foreach (var item in skills)
         {
-            var (category, list) = (Clean(item.Category).TrimEnd(':'), Clean(item.Skills));
+            var category = Clean(item.Category).TrimEnd(':', ' ');
+            var list = Clean(item.Skills).Trim(',', ' ');
+            if (category == "" && list == "") continue;
+
+            var index = category == "" ? -1 : lines.FindIndex(l => l.Category.Equals(category, StringComparison.OrdinalIgnoreCase));
+            if (index < 0)
+            {
+                index = lines.Count;
+                lines.Add((category, []));
+            }
+            if (list != "") lines[index].Skills.Add(list);
+        }
+
+        var groups = new List<List<Block>>();
+        foreach (var (category, parts) in lines)
+        {
+            var list = string.Join(", ", parts);
             var runs = new List<Run>();
             if (category != "") runs.Add(new Run(list == "" ? category : category + ": ", Bold: true));
             if (list != "") runs.Add(new Run(list));
-            if (runs.Count > 0) groups.Add([new Block(BlockKind.Paragraph, runs, SpaceBefore: 3)]);
+            groups.Add([new Block(BlockKind.Paragraph, runs, SpaceBefore: 3)]);
         }
         return groups;
     }
