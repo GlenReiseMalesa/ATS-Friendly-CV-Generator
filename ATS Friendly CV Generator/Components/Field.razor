@@ -1,0 +1,27 @@
+<label class="field">
+    <span>@Label</span>
+    @if (Rows > 1)
+    {
+        <textarea rows="@Rows" placeholder="@Placeholder" value="@Value" @oninput="Changed"></textarea>
+    }
+    else
+    {
+        <input type="@Type" placeholder="@Placeholder" value="@Value" @oninput="Changed" />
+    }
+    @if (Hint is not null)
+    {
+        <small>@Hint</small>
+    }
+</label>
+
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string? Value { get; set; }
+    [Parameter] public EventCallback<string?> ValueChanged { get; set; }
+    [Parameter] public string? Placeholder { get; set; }
+    [Parameter] public string? Hint { get; set; }
+    [Parameter] public string Type { get; set; } = "text";
+    [Parameter] public int Rows { get; set; } = 1;
+
+    private Task Changed(ChangeEventArgs e) => ValueChanged.InvokeAsync(e.Value?.ToString());
+}

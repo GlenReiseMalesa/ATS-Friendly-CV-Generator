@@ -1,0 +1,10 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  // Must match the Worker's name in the Cloudflare dashboard.
+  "name": "ats-friendly-cv-generator",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist/wwwroot",
+    "not_found_handling": "single-page-application"
+  }
+}
